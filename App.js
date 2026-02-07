@@ -1,20 +1,51 @@
+// Main entry point
+// Sets up navigation container and providers
+
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import RootNavigator from './src/navigation/RootNavigator';
+import { AuthProvider } from './src/context/AuthContext';
+import { PicksProvider } from './src/context/PicksContext';
+import { WorldCupProvider } from './src/context/WorldCupContext';
+import { SocialProvider } from './src/context/SocialContext';
+import { colors } from './src/constants/colors';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <PicksProvider>
+          <WorldCupProvider>
+          <SocialProvider>
+          <NavigationContainer
+            theme={{
+              dark: true,
+              colors: {
+                primary: colors.primary,
+                background: colors.background,
+                card: colors.cardBackground,
+                text: colors.textPrimary,
+                border: colors.border,
+                notification: colors.primary,
+              },
+              fonts: {
+                regular: { fontFamily: 'System', fontWeight: '400' },
+                medium: { fontFamily: 'System', fontWeight: '500' },
+                bold: { fontFamily: 'System', fontWeight: '700' },
+                heavy: { fontFamily: 'System', fontWeight: '800' },
+              },
+            }}
+          >
+            <StatusBar style="light" />
+            <RootNavigator />
+          </NavigationContainer>
+          </SocialProvider>
+          </WorldCupProvider>
+        </PicksProvider>
+      </AuthProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
